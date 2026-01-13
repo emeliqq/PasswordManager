@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.geometry.Insets?>
+
+<BorderPane xmlns:fx="http://javafx.com/fxml"
+            fx:controller="pl.jasinska.passwordmanager.controller.MainController">
+
+    <top>
+        <MenuBar>
+            <Menu text="Plik">
+                <MenuItem text="Otwórz" onAction="#loadFromFile"/>
+                <MenuItem text="Zapisz" onAction="#saveToFile"/>
+                <SeparatorMenuItem/>
+                <MenuItem text="Wyjście" onAction="#exitApp"/>
+            </Menu>
+            <Menu text="Pomoc">
+                <MenuItem text="O programie"/>
+            </Menu>
+        </MenuBar>
+    </top>
+
+    <center>
+        <TableView fx:id="tableView">
+            <columns>
+                <TableColumn fx:id="serviceColumn" text="Serwis"/>
+                <TableColumn fx:id="loginColumn" text="Login"/>
+                <TableColumn fx:id="passwordColumn" text="Hasło"/>
+            </columns>
+        </TableView>
+
+    </center>
+
+    <bottom>
+        <HBox spacing="10" alignment="CENTER">
+        <padding>
+            <Insets top="10" right="10" bottom="10" left="10"/>
+        </padding>
+
+            <Button text="Dodaj" onAction="#addEntry"/>
+            <Button text="Edytuj" onAction="#editEntry"/>
+            <Button text="Usuń" onAction="#removeEntry"/>
+            <Button text="↑" onAction="#moveUp"/>
+            <Button text="↓" onAction="#moveDown"/>
+            <CheckBox text="Pokaż hasła" onAction="#togglePasswords"/>
+
+        </HBox>
+
+    </bottom>
+
+</BorderPane>
